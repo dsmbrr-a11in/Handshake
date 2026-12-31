@@ -28,7 +28,8 @@ final class ProjectFolder {
         if (uri == null || !DocumentsContract.isTreeUri(uri)
                 || flags != (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION))
             throw new SecurityException("Choose a folder that allows saving files.");
-        context.getContentResolver().takePersistableUriPermission(uri, flags);
+        context.getContentResolver().takePersistableUriPermission(uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
         preferences(context).edit().putString("folder", uri.toString()).apply();
     }
 
