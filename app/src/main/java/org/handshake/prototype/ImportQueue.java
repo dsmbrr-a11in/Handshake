@@ -5,6 +5,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Handler;
+import android.os.Bundle;
 import android.os.Looper;
 import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
@@ -98,7 +99,7 @@ final class ImportQueue {
                 try {
                     String name = "Shared-file";
                     try (Cursor cursor = context.getContentResolver().query(uri,
-                            new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                            new String[]{OpenableColumns.DISPLAY_NAME}, (Bundle) null, null)) {
                         if (cursor != null && cursor.moveToFirst()) name = cursor.getString(0);
                     } catch (Exception metadataUnavailable) { /* The stream may still be readable. */ }
                     String mime = context.getContentResolver().getType(uri);
@@ -151,7 +152,7 @@ final class ImportQueue {
                     Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(folder, parentId);
                     Set<String> existing = new HashSet<>();
                     try (Cursor cursor = resolver.query(children,
-                            new String[]{DocumentsContract.Document.COLUMN_DISPLAY_NAME}, null, null, null)) {
+                            new String[]{DocumentsContract.Document.COLUMN_DISPLAY_NAME}, (Bundle) null, null)) {
                         if (cursor == null) throw new IOException("The project folder could not be checked.");
                         while (cursor.moveToNext()) existing.add(cursor.getString(0));
                     }

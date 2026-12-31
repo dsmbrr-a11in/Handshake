@@ -71,6 +71,7 @@ public class ImportQueueTest {
         Uri source = provider.source("picture.png", "new image");
         receive(source);
         queue.saveTo(tree).get(10, TimeUnit.SECONDS);
+        assertTrue(queue.message, queue.snapshot().isEmpty());
         assertEquals("original", provider.read("project/picture.png"));
         assertEquals("new image", provider.read("project/picture (Handshake 2).png"));
         assertEquals("new image", provider.read(DocumentsContract.getDocumentId(source)));
@@ -85,6 +86,7 @@ public class ImportQueueTest {
         assertEquals(1, queue.snapshot().size());
         provider.failWrites = false;
         queue.saveTo(tree).get(10, TimeUnit.SECONDS);
+        assertTrue(queue.message, queue.snapshot().isEmpty());
         assertEquals("new image", provider.read("project/picture.png"));
         assertTrue(queue.snapshot().isEmpty());
     }
@@ -100,6 +102,7 @@ public class ImportQueueTest {
         String text = "line one\nline two\n";
         queue.receive(new IncomingShare(Collections.emptyList(), text, "text/plain")).get(10, TimeUnit.SECONDS);
         queue.saveTo(tree).get(10, TimeUnit.SECONDS);
+        assertTrue(queue.message, queue.snapshot().isEmpty());
         assertEquals(text, provider.read("project/Shared-note.txt"));
     }
     @Test public void discardOnlyRemovesPrivatePendingCopies() throws Exception {

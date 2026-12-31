@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.content.UriPermission;
 import android.database.Cursor;
 import android.net.Uri;
+import android.os.Bundle;
 import android.provider.DocumentsContract;
 
 final class ProjectFolder {
@@ -52,7 +53,7 @@ final class ProjectFolder {
         try {
             Uri document = DocumentsContract.buildDocumentUriUsingTree(folder, DocumentsContract.getTreeDocumentId(folder));
             try (Cursor cursor = context.getContentResolver().query(document,
-                    new String[]{DocumentsContract.Document.COLUMN_DISPLAY_NAME}, null, null, null)) {
+                    new String[]{DocumentsContract.Document.COLUMN_DISPLAY_NAME}, (Bundle) null, null)) {
                 if (cursor != null && cursor.moveToFirst()) return cursor.getString(0);
             }
         } catch (Exception ignored) { }
